@@ -265,6 +265,8 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
+    // TODO: Test subsystem controls
+    claw_opcontrol();
     // . . .
     // Put more user control code here!
     // . . .
