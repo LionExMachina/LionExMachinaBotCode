@@ -1,14 +1,17 @@
 #include "main.h"
 
+// TODO: Determine if this file needs to be named main.cpp to run
+// TODO: Make a SECOND main.cpp file for the SECOND, larger robot (wheel diameter 4"? this may change)
+
 /////
 // For installation, upgrading, documentations, and tutorials, check out our website!
 // https://ez-robotics.github.io/EZ-Template/
 /////
 
 // Chassis constructor
-ez::Drive chassis(
+ez::Drive chassis( // TODO: Tweak these ports as needed
     // These are your drive motors, the first motor is used for sensing!
-    {-1, 2, -3, -4, -1},     // Left Chassis Ports (negative port will reverse it!)
+    {-1, 2, -3, -4, -1},  // Left Chassis Ports (negative port will reverse it!)
     {-8, 9, 10, 20, -8},  // Right Chassis Ports (negative port will reverse it!)
 
     7,      // IMU Port
@@ -46,17 +49,25 @@ void initialize() {
 
   // Configure your chassis controls
   chassis.opcontrol_curve_buttons_toggle(true);   // Enables modifying the controller curve with buttons on the joysticks
+  // TODO: Test different activebrake values
   chassis.opcontrol_drive_activebrake_set(0.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
   chassis.opcontrol_curve_default_set(0.0, 0.0);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
 
   // Set the drive to your own constants from autons.cpp!
   default_constants();
 
+  // TODO: What is curve?? Test this
   // These are already defaulted to these buttons, but you can change the left/right curve buttons here!
   // chassis.opcontrol_curve_buttons_left_set(pros::E_CONTROLLER_DIGITAL_LEFT, pros::E_CONTROLLER_DIGITAL_RIGHT);  // If using tank, only the left side is used.
   // chassis.opcontrol_curve_buttons_right_set(pros::E_CONTROLLER_DIGITAL_Y, pros::E_CONTROLLER_DIGITAL_A);
 
   // Autonomous Selector using LLEMU
+  /*
+    TODO: Add my own autonomous function
+    Add the definition in autons.hpp
+    Add implementation in autons.cpp
+    Add the description in below
+  */
   ez::as::auton_selector.autons_add({
       {"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
@@ -241,12 +252,13 @@ void ez_template_extras() {
  */
 void opcontrol() {
   // This is preference to what you like to drive on
-  chassis.drive_brake_set(MOTOR_BRAKE_COAST);
+  chassis.drive_brake_set(MOTOR_BRAKE_COAST); // TODO: what would happen if we set this to HOLD?
 
   while (true) {
     // Gives you some extras to make EZ-Template ezier
-    ez_template_extras();
+    ez_template_extras(); // TODO: Test PID controls and tweak those
 
+    // TODO: Test different drive controls
     chassis.opcontrol_tank();  // Tank control
     // chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
