@@ -26,6 +26,11 @@ ez::Drive chassis( // TODO: Tweak these ports as needed
 // ez::tracking_wheel horiz_tracker(8, 2.75, 4.0);  // This tracking wheel is perpendicular to the drive wheels
 // ez::tracking_wheel vert_tracker(9, 2.75, 4.0);   // This tracking wheel is parallel to the drive wheels
 
+Lift lift;
+Lever lever;
+
+// Claw claw;
+
 /**
  * Runs initialization code. This occurs as soon as the program is started.
  *
@@ -266,7 +271,9 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     // TODO: Test subsystem controls
-    claw_opcontrol();
+    // claw.opcontrol();
+    lift.opcontrol();
+    lever.opcontrol();
     // . . .
     // Put more user control code here!
     // . . .
